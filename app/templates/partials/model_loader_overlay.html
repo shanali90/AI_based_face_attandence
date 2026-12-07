@@ -1,0 +1,158 @@
+<div
+  id="model-loader-overlay"
+  class="model-loader-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="model-loader-title"
+  aria-describedby="model-loader-notice"
+  tabindex="-1"
+  hidden
+>
+  <div class="model-loader-card">
+    <div class="model-loader-header">
+      <p class="model-loader-eyebrow">Presence · One-time setup</p>
+      <h2 id="model-loader-title" class="model-loader-title">Preparing face recognition</h2>
+      <p id="model-loader-notice" class="model-loader-notice">
+        This one-time setup downloads the AI model. It only happens once and may take a few minutes. Please keep this page open.
+      </p>
+    </div>
+
+    <div class="model-loader-progress-block">
+      <div class="model-loader-progress-meta">
+        <span id="model-loader-bytes" class="model-loader-bytes mono">Preparing...</span>
+        <span id="model-loader-percent" class="model-loader-percent mono">0%</span>
+      </div>
+      <progress
+        id="model-loader-progress"
+        class="model-loader-progress"
+        max="100"
+        value="0"
+        aria-label="Face recognition setup progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >0%</progress>
+    </div>
+
+    <ol class="model-loader-steps" aria-label="Setup steps">
+      <li id="model-loader-step-checking" class="model-loader-step is-pending" data-step="checking">
+        <span class="model-loader-step-main">
+          <span class="model-loader-step-icon" aria-hidden="true">
+            <svg class="icon model-loader-icon-complete" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M8.5 12.5l2.5 2.5 4.5-5"></path>
+            </svg>
+            <svg class="icon model-loader-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle class="model-loader-track-ring" cx="12" cy="12" r="9"></circle>
+              <path class="model-loader-spin-arc" d="M12 3a9 9 0 0 1 9 9"></path>
+            </svg>
+            <svg class="icon model-loader-icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <circle cx="12" cy="12" r="8"></circle>
+            </svg>
+            <svg class="icon model-loader-icon-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 8v4"></path>
+              <path d="M12 16h.01"></path>
+            </svg>
+          </span>
+          <span class="model-loader-step-label">Checking files</span>
+        </span>
+        <span class="model-loader-step-status mono">Pending</span>
+      </li>
+
+      <li id="model-loader-step-downloading" class="model-loader-step is-pending" data-step="downloading">
+        <span class="model-loader-step-main">
+          <span class="model-loader-step-icon" aria-hidden="true">
+            <svg class="icon model-loader-icon-complete" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M8.5 12.5l2.5 2.5 4.5-5"></path>
+            </svg>
+            <svg class="icon model-loader-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle class="model-loader-track-ring" cx="12" cy="12" r="9"></circle>
+              <path class="model-loader-spin-arc" d="M12 3a9 9 0 0 1 9 9"></path>
+            </svg>
+            <svg class="icon model-loader-icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <circle cx="12" cy="12" r="8"></circle>
+            </svg>
+            <svg class="icon model-loader-icon-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 8v4"></path>
+              <path d="M12 16h.01"></path>
+            </svg>
+          </span>
+          <span class="model-loader-step-label">Downloading model</span>
+        </span>
+        <span class="model-loader-step-status mono">Pending</span>
+      </li>
+
+      <li id="model-loader-step-loading" class="model-loader-step is-pending" data-step="loading">
+        <span class="model-loader-step-main">
+          <span class="model-loader-step-icon" aria-hidden="true">
+            <svg class="icon model-loader-icon-complete" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M8.5 12.5l2.5 2.5 4.5-5"></path>
+            </svg>
+            <svg class="icon model-loader-icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle class="model-loader-track-ring" cx="12" cy="12" r="9"></circle>
+              <path class="model-loader-spin-arc" d="M12 3a9 9 0 0 1 9 9"></path>
+            </svg>
+            <svg class="icon model-loader-icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <circle cx="12" cy="12" r="8"></circle>
+            </svg>
+            <svg class="icon model-loader-icon-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 8v4"></path>
+              <path d="M12 16h.01"></path>
+            </svg>
+          </span>
+          <span class="model-loader-step-label">Loading into memory</span>
+        </span>
+        <span class="model-loader-step-status mono">Pending</span>
+      </li>
+    </ol>
+
+    <div id="model-loader-ready" class="model-loader-ready" hidden>
+      <svg
+        class="model-loader-ready-icon"
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle class="model-loader-ready-circle" cx="24" cy="24" r="20"></circle>
+        <path class="model-loader-ready-check" d="M15 24.5l6 6 12-13"></path>
+      </svg>
+      <p id="model-loader-ready-text" class="model-loader-ready-text">Face recognition is ready</p>
+    </div>
+
+    <div id="model-loader-error" class="model-loader-error" role="alert" hidden>
+      <div class="model-loader-error-head">
+        <svg
+          class="icon model-loader-error-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 8v4"></path>
+          <path d="M12 16h.01"></path>
+        </svg>
+        <div class="model-loader-error-copy">
+          <p id="model-loader-error-message" class="model-loader-error-message"></p>
+          <p id="model-loader-error-hint" class="model-loader-error-hint" hidden></p>
+        </div>
+      </div>
+      <div class="model-loader-error-actions">
+        <button id="model-loader-retry" type="button" class="btn btn-primary model-loader-retry">Retry</button>
+      </div>
+    </div>
+
+    <div id="model-loader-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</div>

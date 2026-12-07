@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to Presence administration.">
+  <title>Admin sign in — Presence</title>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/fraunces-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/inter-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/jetbrains-mono-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  <script src="{{ url_for('static', filename='js/admin_login.js') }}" defer></script>
+</head>
+<body class="admin-login-body" data-expired="{{ '1' if expired else '0' }}">
+  <a class="skip-link" href="#login-form">Skip to sign in</a>
+  <main class="login-layout">
+    <section class="login-panel" aria-labelledby="login-title">
+      <a class="login-wordmark" href="{{ url_for('admin.login_page') }}">Presence</a>
+      <p class="eyebrow">Administration</p>
+      <h1 id="login-title">Welcome back</h1>
+      <p class="login-intro">Sign in to review attendance and manage your workplace.</p>
+
+      <p id="session-message" class="notice notice-info" role="status" {% if not expired %}hidden{% endif %}>
+        Your session ended. Sign in again to continue.
+      </p>
+      <p class="notice notice-info" role="status" {% if not logged_out %}hidden{% endif %}>
+        You’ve signed out.
+      </p>
+      <div id="login-error" class="notice notice-error" role="alert" hidden></div>
+
+      <form id="login-form" class="login-form" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <label class="field-label" for="username">Username</label>
+          <input class="input" id="username" name="username" type="text" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary login-submit" type="submit">Sign in</button>
+      </form>
+      <p class="login-footnote">Authorized Presence administrators only.</p>
+    </section>
+  </main>
+</body>
+</html>

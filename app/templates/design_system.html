@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Presence — Design System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F766E' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3C/svg%3E">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/fraunces-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/inter-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/jetbrains-mono-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <script src="{{ url_for('static', filename='js/design_system.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <main id="main-content" class="ds-shell">
+    <header class="ds-header">
+      <div>
+        <p class="ds-eyebrow">Presence Design System / Dev Only</p>
+        <h1>Editorial UI Foundations</h1>
+        <p class="ds-lead">
+          Warm limestone light theme and high-contrast terminal dark theme. Depth via 1px hairline borders and spacing rather than drop shadows. Self-hosted Fraunces, Inter, and JetBrains Mono.
+        </p>
+      </div>
+      <div class="ds-row">
+        <a class="btn btn-secondary" href="{{ url_for('kiosk.kiosk_page') }}">Open Kiosk UI</a>
+        <a class="btn btn-primary" href="{{ url_for('kiosk.kiosk_page', mock='1') }}">Kiosk Mock Tour</a>
+      </div>
+    </header>
+
+    <!-- 1. Tokens & Contrast Audit -->
+    <section class="ds-section" aria-labelledby="sec-tokens">
+      <div class="ds-section-head">
+        <h2 id="sec-tokens">Color Tokens &amp; WCAG AA Audit</h2>
+        <span class="mono ds-size-xs">Minimum 4.5:1 normal text</span>
+      </div>
+
+      <div class="ds-swatches">
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-bg"></div><div class="ds-swatch-meta"><strong>--bg</strong><div class="mono">#F6F4EF</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-surface"></div><div class="ds-swatch-meta"><strong>--surface</strong><div class="mono">#FFFFFF</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-surface-2"></div><div class="ds-swatch-meta"><strong>--surface-2</strong><div class="mono">#EFECE4</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-ink"></div><div class="ds-swatch-meta"><strong>--ink</strong><div class="mono">#15181B</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-ink-2"></div><div class="ds-swatch-meta"><strong>--ink-2</strong><div class="mono">#4A5057</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-ink-3"></div><div class="ds-swatch-meta"><strong>--ink-3</strong><div class="mono">#7B8189 (rules only)</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-accent"></div><div class="ds-swatch-meta"><strong>--accent</strong><div class="mono">#0F766E</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-accent-soft"></div><div class="ds-swatch-meta"><strong>--accent-soft</strong><div class="mono">#D8EBE7</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-ok"></div><div class="ds-swatch-meta"><strong>--ok</strong><div class="mono">#15803D</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-late"></div><div class="ds-swatch-meta"><strong>--late</strong><div class="mono">#B45309</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-bad"></div><div class="ds-swatch-meta"><strong>--bad</strong><div class="mono">#B4372A</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-info"></div><div class="ds-swatch-meta"><strong>--info</strong><div class="mono">#1D4ED8</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-k-bg"></div><div class="ds-swatch-meta"><strong>--k-bg</strong><div class="mono">#0E1113</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-k-surface"></div><div class="ds-swatch-meta"><strong>--k-surface</strong><div class="mono">#161A1D</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-k-ink"></div><div class="ds-swatch-meta"><strong>--k-ink</strong><div class="mono">#F2EFE8</div></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-chip ds-swatch-chip-k-accent"></div><div class="ds-swatch-meta"><strong>--k-accent</strong><div class="mono">#2DD4BF</div></div></div>
+      </div>
+
+      <div class="ds-dark-preview">
+        <h3>Kiosk Dark Theme Surface</h3>
+        <p class="ds-dark-muted">Verified AA contrast: --k-ink on --k-bg (16.50:1), --k-ink-2 on --k-surface (7.91:1), --k-accent on --k-bg (10.18:1).</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Foreground / Background Pair</th>
+              <th>Contrast</th>
+              <th>WCAG AA (4.5:1)</th>
+              <th>Design System Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--ink</code> (#15181B) on <code>--bg</code> (#F6F4EF)</td>
+              <td class="num">16.21:1</td>
+              <td><span class="badge badge-present"><span class="badge-dot" aria-hidden="true"></span>Pass</span></td>
+              <td>Primary body &amp; display ink</td>
+            </tr>
+            <tr>
+              <td><code>--ink-2</code> (#4A5057) on <code>--bg</code> (#F6F4EF)</td>
+              <td class="num">7.42:1</td>
+              <td><span class="badge badge-present"><span class="badge-dot" aria-hidden="true"></span>Pass</span></td>
+              <td>Secondary labels &amp; captions</td>
+            </tr>
+            <tr>
+              <td><code>--ink-3</code> (#7B8189) on <code>--bg</code> / <code>--surface</code></td>
+              <td class="num">3.58:1 / 3.93:1</td>
+              <td><span class="badge badge-absent"><span class="badge-dot" aria-hidden="true"></span>Fail AA</span></td>
+              <td>Restricted to non-text borders; readable captions use <code>--ink-muted</code> (#5A6068, 5.78:1)</td>
+            </tr>
+            <tr>
+              <td><code>--accent</code> (#0F766E) on <code>--accent-soft</code> (#D8EBE7)</td>
+              <td class="num">4.42:1</td>
+              <td><span class="badge badge-late"><span class="badge-dot" aria-hidden="true"></span>Marginal</span></td>
+              <td>Soft accent pills use <code>--accent-deep</code> (#0B5B54, 6.43:1)</td>
+            </tr>
+            <tr>
+              <td><code>--ok</code> (#15803D) on <code>--ok-soft</code> / <code>--late</code> (#B45309) on <code>--late-soft</code></td>
+              <td class="num">4.36:1 / 4.46:1</td>
+              <td><span class="badge badge-late"><span class="badge-dot" aria-hidden="true"></span>Marginal</span></td>
+              <td>Status badges pair soft backgrounds with <code>--ok-ink</code> (#146C35, 5.66:1) &amp; <code>--late-ink</code> (#9A4306, 5.87:1)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Typography & Spacing -->
+    <section class="ds-section" aria-labelledby="sec-type">
+      <div class="ds-section-head">
+        <h2 id="sec-type">Typography (1.250 Clamp Scale) &amp; 4px Spacing</h2>
+        <span class="mono ds-size-xs">Fraunces / Inter / JetBrains Mono</span>
+      </div>
+
+      <div class="panel">
+        <div class="ds-type-row"><span class="mono ds-size-xs">5xl · 61px</span><span class="ds-size-5xl">Presence Terminal</span></div>
+        <div class="ds-type-row"><span class="mono ds-size-xs">4xl · 49px</span><span class="ds-size-4xl">Turn your head left</span></div>
+        <div class="ds-type-row"><span class="mono ds-size-xs">3xl · 39px</span><span class="ds-size-3xl">Checked in at 09:04</span></div>
+        <div class="ds-type-row"><span class="mono ds-size-xs">2xl · 31px</span><span class="ds-size-2xl">Daily Roster Summary</span></div>
+        <div class="ds-type-row"><span class="mono ds-size-xs">xl · 25px</span><span class="ds-size-xl">Kiosk Hardware Setup</span></div>
+        <div class="ds-type-row"><span class="mono ds-size-xs">lg · 20px</span><span class="ds-size-lg">Face-recognition kiosk pipeline ready</span></div>
+        <div class="ds-type-row"><span class="mono ds-size-xs">md · 16px</span><span class="ds-size-md">Body copy uses Inter at 1.5 line height with calm spacing.</span></div>
+        <div class="ds-type-row"><span class="mono ds-size-xs">sm · 14px</span><span class="ds-size-sm">Secondary UI label · <span class="num">EMP-1042 · 09:12:04</span></span></div>
+        <div class="ds-type-row"><span class="mono ds-size-xs">xs · 12px</span><span class="ds-size-xs">Metadata caption · <span class="num">2026-12-04 Asia/Karachi</span></span></div>
+      </div>
+
+      <div class="panel ds-space-list">
+        <div class="ds-space-item"><span class="mono">4px (--space-1)</span><div class="ds-space-bar ds-bar-4"></div></div>
+        <div class="ds-space-item"><span class="mono">8px (--space-2)</span><div class="ds-space-bar ds-bar-8"></div></div>
+        <div class="ds-space-item"><span class="mono">12px (--space-3)</span><div class="ds-space-bar ds-bar-12"></div></div>
+        <div class="ds-space-item"><span class="mono">16px (--space-4)</span><div class="ds-space-bar ds-bar-16"></div></div>
+        <div class="ds-space-item"><span class="mono">24px (--space-6)</span><div class="ds-space-bar ds-bar-24"></div></div>
+        <div class="ds-space-item"><span class="mono">32px (--space-8)</span><div class="ds-space-bar ds-bar-32"></div></div>
+        <div class="ds-space-item"><span class="mono">48px (--space-12)</span><div class="ds-space-bar ds-bar-48"></div></div>
+        <div class="ds-space-item"><span class="mono">64px (--space-16)</span><div class="ds-space-bar ds-bar-64"></div></div>
+        <div class="ds-space-item"><span class="mono">96px (--space-24)</span><div class="ds-space-bar ds-bar-96"></div></div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Controls -->
+    <section class="ds-section" aria-labelledby="sec-controls">
+      <div class="ds-section-head">
+        <h2 id="sec-controls">Buttons, Inputs, Badges &amp; Icons</h2>
+      </div>
+
+      <div class="ds-grid-2">
+        <div class="panel ds-stack-sm">
+          <h3>Buttons</h3>
+          <div class="ds-row">
+            <button type="button" class="btn btn-primary">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Primary Action
+            </button>
+            <button type="button" class="btn btn-secondary">Secondary</button>
+            <button type="button" class="btn btn-ghost">Ghost</button>
+            <button type="button" class="btn btn-danger">Revoke</button>
+          </div>
+
+          <h3>Status Badges</h3>
+          <div class="ds-row">
+            <span class="badge badge-present"><span class="badge-dot" aria-hidden="true"></span>Present</span>
+            <span class="badge badge-late"><span class="badge-dot" aria-hidden="true"></span>Late</span>
+            <span class="badge badge-absent"><span class="badge-dot" aria-hidden="true"></span>Absent</span>
+            <span class="badge badge-manual"><span class="badge-dot" aria-hidden="true"></span>Manual</span>
+            <span class="badge badge-accent"><span class="badge-dot" aria-hidden="true"></span>Connected</span>
+          </div>
+
+          <h3>Inline SVG Icon Set</h3>
+          <div class="ds-row" role="group" aria-label="Inline icon showcase">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          </div>
+        </div>
+
+        <div class="panel ds-stack-sm">
+          <h3>Inputs</h3>
+          <div class="field">
+            <label class="field-label" for="ds-kiosk-name">Kiosk Name</label>
+            <input id="ds-kiosk-name" class="input" type="text" placeholder="Lobby North Gate">
+            <span class="field-hint">Shown in audit logs and admin kiosk roster.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="ds-kiosk-token">Kiosk Token</label>
+            <input id="ds-kiosk-token" class="input input-error mono" type="password" value="prs_kiosk_invalid" aria-invalid="true" aria-describedby="ds-token-err">
+            <span id="ds-token-err" class="field-error">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              Token was revoked or does not match an active terminal.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Table, Empty State, Toasts, Modal, Skeletons -->
+    <section class="ds-section" aria-labelledby="sec-patterns">
+      <div class="ds-section-head">
+        <h2 id="sec-patterns">Table, Empty State, Toasts, Modal &amp; Skeletons</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Employee ID</th>
+              <th>Name</th>
+              <th>Check-In</th>
+              <th>Check-Out</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">EMP-014</td>
+              <td>Ayesha Siddiqui</td>
+              <td class="mono">08:57:12</td>
+              <td class="mono">17:04:19</td>
+              <td><span class="badge badge-present"><span class="badge-dot" aria-hidden="true"></span>Present</span></td>
+            </tr>
+            <tr>
+              <td class="mono">EMP-029</td>
+              <td>Bilal Ahmed</td>
+              <td class="mono">09:23:44</td>
+              <td class="mono">—</td>
+              <td><span class="badge badge-late"><span class="badge-dot" aria-hidden="true"></span>Late</span></td>
+            </tr>
+            <tr>
+              <td class="mono">EMP-042</td>
+              <td>Hira Khan</td>
+              <td class="mono">—</td>
+              <td class="mono">—</td>
+              <td><span class="badge badge-absent"><span class="badge-dot" aria-hidden="true"></span>Absent</span></td>
+            </tr>
+            <tr>
+              <td class="mono">EMP-051</td>
+              <td>Omar Farooq</td>
+              <td class="mono">09:05:00</td>
+              <td class="mono">17:00:00</td>
+              <td><span class="badge badge-manual"><span class="badge-dot" aria-hidden="true"></span>Manual</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ds-grid-2">
+        <div class="empty-state">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <h3>No holidays scheduled</h3>
+          <p class="ds-lead">Add public holidays so automated end-of-day absent marking skips non-working dates.</p>
+          <button type="button" class="btn btn-secondary" id="ds-open-modal">Open Modal Example</button>
+        </div>
+
+        <div class="panel ds-stack-sm">
+          <h3>Skeleton Loader</h3>
+          <span class="skeleton skeleton-line" aria-hidden="true"></span>
+          <span class="skeleton skeleton-line-short" aria-hidden="true"></span>
+          <span class="skeleton skeleton-block" aria-hidden="true"></span>
+          <div class="ds-row">
+            <button type="button" class="btn btn-secondary" id="ds-trigger-toast">Trigger Live Toast</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast-stack" aria-label="Static toast variants">
+        <div class="toast toast-ok">
+          <div class="toast-body">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <div>
+              <div class="toast-title">Kiosk connected</div>
+              <div class="toast-desc">Token validated for Lobby-1. Camera loop ready.</div>
+            </div>
+          </div>
+          <span class="mono ds-size-xs">09:00</span>
+        </div>
+        <div class="toast toast-bad">
+          <div class="toast-body">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <div>
+              <div class="toast-title">Token rejected (401)</div>
+              <div class="toast-desc">Paste a valid active kiosk token to reconnect this device.</div>
+            </div>
+          </div>
+          <span class="mono ds-size-xs">401</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Modal -->
+  <div id="ds-modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ds-modal-title">
+      <div class="modal-header">
+        <h3 id="ds-modal-title">Confirm Device Disconnect</h3>
+        <button type="button" class="btn btn-ghost" id="ds-close-modal" aria-label="Close modal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p>Disconnecting clears the kiosk token from session storage and stops the camera stream.</p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="ds-cancel-modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="ds-confirm-modal">Disconnect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live toast region -->
+  <div id="ds-live-toast-slot" class="ds-toast-float" aria-live="polite"></div>
+</body>
+</html>

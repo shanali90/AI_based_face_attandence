@@ -1,0 +1,38 @@
+# Final Submission & Handover Checklist
+
+Use this checklist before packaging the submission archive, delivering to the supervisor, and wiping local development artifacts.
+
+---
+
+## 1. Pre-Submission Verification Gates
+
+- [ ] **Automated tests green:** Both `.\.venv\Scripts\python.exe -m pytest -q` and `npm run test:e2e` pass with zero failures and zero skipped assertions.
+- [ ] **Static checks clean:** `.\.venv\Scripts\python.exe -m ruff check app tests run.py seed.py` reports `All checks passed!` and `node --check` passes on every `app/static/js/*.js` file.
+- [ ] **Security check passes:** Run production security audit cleanly:
+  ```powershell
+  $env:FLASK_ENV="production"; $env:FLASK_DEBUG="0"; $env:STATE_STORE="db"
+  .\.venv\Scripts\flask.exe --app run.py security-check
+  ```
+  Confirm every line prints `PASS`.
+- [ ] **Enrollment integrity verified:** Run `.\.venv\Scripts\flask.exe --app run.py check-enrollments` and confirm no unexpected `MIXED` enrollments remain.
+- [ ] **Final report PDF exported:** Verify [Programs/Presence_Final_Report.pdf](../Programs/Presence_Final_Report.pdf) matches [docs/FINAL_REPORT.md](./FINAL_REPORT.md) and opens cleanly.
+- [ ] **Demo video recorded & reviewed:** Recorded per [VIDEO_RECORDING_GUIDE.md](./VIDEO_RECORDING_GUIDE.md), named `Presence_Demo_<Name>.mp4`, audio synced, no `.env`/tokens visible on screen.
+- [ ] **Submission archive built & verified:** Run:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\scripts\make_submission_zip.ps1
+  ```
+  Confirm zero errors and verify the script lists only approved source, docs, tests, configs (`.env.example`), and `Programs/` PDF/XLSX deliverables—zero `.venv`, `node_modules`, `.env`, `instance/`, `*.db`, `*.sqlite*`, `.insightface`, `__pycache__`, `test-results`, `.git`, or face images.
+- [ ] **Submission format confirmed with supervisor:** Verify preferred transfer mechanism (LMS/portal upload, shared drive, encrypted link) and whether video (`Presence_Demo_<Name>.mp4`) is uploaded alongside `Presence_Submission_<YYYYMMDD>.zip`.
+
+---
+
+## 2. Client Confidentiality Notice & Post-Submission Cleanup
+
+This project was built against client attendance workflows and privacy rules prohibiting retention of confidential credentials, model binaries, database copies, or facial embeddings on unapproved personal machines after handover.
+
+Once supervisor receipt and grading/acceptance confirmation are complete, execute **every step** in [CLEANUP_CHECKLIST.md](./CLEANUP_CHECKLIST.md):
+
+1. Stop all running Flask / Waitress / Playwright / Node processes.
+2. Delete the local `.env`, `instance/` databases (`presence.db`, `-wal`, `-shm`), and `instance/backups/`.
+3. Remove the local InsightFace cache (`%USERPROFILE%\.insightface\models`) and any temporary browser downloads or generated report files.
+4. Remove working project folders (`.venv`, `node_modules`, build zips, local Git repositories/remotes created solely for development) and empty system & cloud recycle bins (including OneDrive trash if synced) after supervisor sign-off.

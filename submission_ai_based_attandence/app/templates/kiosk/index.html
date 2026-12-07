@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Presence live camera attendance kiosk terminal.">
+  <link rel="icon" href="data:,">
+  <title>Presence — Kiosk Terminal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232DD4BF' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3C/svg%3E">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/fraunces-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/inter-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/jetbrains-mono-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/kiosk.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/model_loader.css') }}">
+  <script src="{{ url_for('static', filename='js/time_format.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/kiosk.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/model_loader.js') }}" defer></script>
+</head>
+<body
+  class="kiosk-body"
+  data-mock-mode="{{ '1' if mock_mode else '0' }}"
+  data-mock-state="{{ initial_mock_state }}"
+  data-streak-required="{{ streak_required }}"
+  data-liveness-timeout="{{ liveness_timeout }}"
+  data-max-dimension="{{ max_dimension }}"
+  data-time-format="{{ time_format }}"
+>
+  <a class="skip-link" href="#kiosk-main-root">Skip to kiosk terminal</a>
+
+  <header class="kiosk-topbar">
+    <div class="kiosk-brand">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
+        <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+        <path d="M20 16v2a2 2 0 0 1-2 2h-2"/>
+        <path d="M8 20H6a2 2 0 0 1-2-2v-2"/>
+        <circle cx="12" cy="11" r="3"/>
+        <path d="M7.5 17.5a5 5 0 0 1 9 0"/>
+      </svg>
+      <span class="kiosk-wordmark">Presence</span>
+      <span id="kiosk-conn-pill" class="k-pill">Not connected</span>
+    </div>
+
+    <div class="kiosk-top-actions">
+      <button type="button" class="btn btn-secondary" id="kiosk-fullscreen-btn" aria-pressed="false" hidden>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+          <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+          <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+          <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+        </svg>
+        <span id="kiosk-fullscreen-label">Fullscreen</span>
+      </button>
+      <button type="button" class="btn btn-ghost" id="kiosk-disconnect-btn" hidden>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Disconnect</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="kiosk-main-root">
+    <!-- Setup Screen (shown until device is connected with a valid kiosk token) -->
+    <section id="kiosk-setup-view" class="kiosk-setup-wrap" aria-labelledby="setup-heading">
+      <div class="kiosk-setup-card">
+        <div>
+          <p class="kiosk-setup-eyebrow">Terminal Provisioning</p>
+          <h1 id="setup-heading">Connect this device</h1>
+          <p class="kiosk-setup-copy">
+            Paste the kiosk token generated in the admin console. The token stays in this tab's session storage only and is cleared when the tab closes or on disconnect.
+          </p>
+        </div>
+
+        <div id="setup-alert" class="kiosk-setup-alert" role="alert" hidden>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+          </svg>
+          <span id="setup-alert-text"></span>
+        </div>
+
+        <form id="kiosk-setup-form" class="kiosk-setup-form" novalidate>
+          <div class="field">
+            <label class="field-label" for="kiosk-token-input">Kiosk Token</label>
+            <input
+              id="kiosk-token-input"
+              name="kiosk_token"
+              type="password"
+              class="input mono"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="prs_kiosk_..."
+              required
+              aria-describedby="kiosk-token-hint kiosk-token-error"
+            >
+            <span id="kiosk-token-hint" class="field-hint">
+              Admin-issued token sent in the X-Kiosk-Token header. Never embedded in URLs.
+            </span>
+            <span id="kiosk-token-error" class="field-error" hidden>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v4"/>
+                <path d="M12 16h.01"/>
+              </svg>
+              <span id="kiosk-token-error-text"></span>
+            </span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="kiosk-connect-btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="M12 5l7 7-7 7"/>
+            </svg>
+            <span id="kiosk-connect-label">Connect Kiosk</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Live Terminal Layout (~60% Camera / ~40% Status & Summary) -->
+    <div id="kiosk-terminal-view" class="kiosk-main" hidden>
+      <!-- Left 60%: Camera Stage -->
+      <section class="camera-panel" aria-label="Live camera feed">
+        <div id="camera-stage" class="camera-stage">
+          <video id="kiosk-video" class="camera-video" autoplay playsinline muted></video>
+          <canvas id="kiosk-mock-canvas" class="camera-mock-canvas" width="640" height="480" hidden></canvas>
+
+          <!-- Thin rounded corner-bracket overlay (never a full box) -->
+          <div id="face-overlay" class="face-overlay tone-accent" aria-hidden="true">
+            <span class="face-corner face-corner-tl"></span>
+            <span class="face-corner face-corner-tr"></span>
+            <span class="face-corner face-corner-bl"></span>
+            <span class="face-corner face-corner-br"></span>
+          </div>
+
+          <!-- Camera Permission / Hardware Error Overlay -->
+          <div id="camera-error" class="camera-error" role="alert" hidden>
+            <div class="camera-error-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <line x1="2" y1="2" x2="22" y2="22"/>
+              </svg>
+            </div>
+            <h2 id="camera-error-title">Camera unavailable</h2>
+            <p id="camera-error-copy" class="camera-error-copy"></p>
+            <button type="button" class="btn btn-primary" id="camera-retry-btn">Retry Camera</button>
+          </div>
+        </div>
+
+        <div class="camera-stage-footer">
+          <span id="camera-loop-meta" class="mono">Loop idle</span>
+          <span>Frames stay in memory only — no photos stored</span>
+        </div>
+      </section>
+
+      <!-- Right 40%: Status Card, Calm Clock, Today Strip -->
+      <section class="kiosk-sidebar" aria-label="Attendance status and daily counts">
+        <section id="status-card" class="status-card" aria-labelledby="status-headline">
+          <div class="status-header">
+            <span id="status-badge" class="badge badge-accent">
+              <span class="badge-dot" aria-hidden="true"></span>
+              <span id="status-badge-text">Ready</span>
+            </span>
+            <span id="status-meta-code" class="status-meta-code"></span>
+          </div>
+
+          <div class="status-main">
+            <h1 id="status-headline" class="status-headline">Step into view</h1>
+            <p id="status-instruction" class="status-instruction">Position your face inside the frame to check in.</p>
+            <p id="status-subdetail" class="status-subdetail" hidden></p>
+
+            <!-- Temporal Confirmation Dots (scanning) -->
+            <div id="streak-row" class="streak-row" hidden>
+              <div id="streak-dots" class="streak-dots" aria-hidden="true"></div>
+              <span id="streak-label" class="streak-label">0/3</span>
+            </div>
+
+            <!-- Liveness Challenge Box + Countdown Ring -->
+            <div id="challenge-box" class="challenge-box" hidden>
+              <div class="challenge-cue">
+                <div id="challenge-glyph" class="challenge-glyph" aria-hidden="true">
+                  <span id="glyph-turn-left" hidden>
+                    <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M19 12H5"/>
+                      <path d="M12 19l-7-7 7-7"/>
+                    </svg>
+                  </span>
+                  <span id="glyph-turn-right" hidden>
+                    <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M5 12h14"/>
+                      <path d="M12 5l7 7-7 7"/>
+                    </svg>
+                  </span>
+                  <span id="glyph-blink" hidden>
+                    <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </span>
+                </div>
+                <div>
+                  <div id="challenge-title" class="challenge-title">Turn your head left</div>
+                  <div id="challenge-caption" class="challenge-caption">Keep your face centered while completing the prompt</div>
+                </div>
+              </div>
+              <div class="ring-wrap" aria-hidden="true">
+                <svg class="ring-svg" viewBox="0 0 64 64">
+                  <circle class="ring-track" cx="32" cy="32" r="27"></circle>
+                  <circle id="ring-progress" class="ring-progress" cx="32" cy="32" r="27"></circle>
+                </svg>
+                <span id="ring-seconds" class="ring-seconds">6s</span>
+              </div>
+            </div>
+
+            <!-- Verified / Already Marked / Unknown Calm Card -->
+            <div id="outcome-box" class="outcome-box" hidden>
+              <div class="outcome-row">
+                <strong id="outcome-primary" class="outcome-time"></strong>
+                <span id="outcome-badge" class="badge badge-present" hidden>
+                  <span class="badge-dot" aria-hidden="true"></span>
+                  <span id="outcome-badge-text">Present</span>
+                </span>
+              </div>
+              <p id="outcome-note" class="outcome-note"></p>
+            </div>
+          </div>
+
+          <div id="kiosk-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
+        <!-- Calm Clock & Date (Asia/Karachi) -->
+        <section class="clock-panel" aria-label="Current Asia/Karachi time">
+          <div id="kiosk-clock-time" class="clock-time">--:--:--</div>
+          <div id="kiosk-clock-date" class="clock-date">---</div>
+        </section>
+
+        <!-- Today Strip -->
+        <section class="today-strip" aria-labelledby="today-heading">
+          <h2 id="today-heading" class="sr-only">Today attendance counts</h2>
+          <div class="today-cell">
+            <span class="today-label"><span class="dot-ok" aria-hidden="true">●</span> Present</span>
+            <span id="today-present" class="today-value">0</span>
+          </div>
+          <div class="today-cell">
+            <span class="today-label"><span class="dot-late" aria-hidden="true">●</span> Late</span>
+            <span id="today-late" class="today-value">0</span>
+          </div>
+          <div class="today-cell">
+            <span class="today-label"><span class="dot-muted" aria-hidden="true">○</span> Not yet in</span>
+            <span id="today-not-in" class="today-value">0</span>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    {% if mock_mode %}
+    <nav id="mock-toolbar" class="mock-toolbar" aria-label="Mock state replay controls">
+      <span class="mock-toolbar-label">MOCK MODE (DEV ONLY)</span>
+      <button type="button" class="mock-btn" data-mock-state="setup">setup</button>
+      <button type="button" class="mock-btn" data-mock-state="no_face">no_face</button>
+      <button type="button" class="mock-btn" data-mock-state="multiple_faces">multiple_faces</button>
+      <button type="button" class="mock-btn" data-mock-state="scanning">scanning</button>
+      <button type="button" class="mock-btn" data-mock-state="challenge">challenge (left)</button>
+      <button type="button" class="mock-btn" data-mock-state="challenge_right">challenge (right)</button>
+      <button type="button" class="mock-btn" data-mock-state="challenge_blink">challenge (blink)</button>
+      <button type="button" class="mock-btn" data-mock-state="verified">verified (present)</button>
+      <button type="button" class="mock-btn" data-mock-state="verified_late">verified (late)</button>
+      <button type="button" class="mock-btn" data-mock-state="already_marked">already_marked</button>
+      <button type="button" class="mock-btn" data-mock-state="unknown">unknown</button>
+      <button type="button" class="mock-btn" data-mock-state="liveness_failed">liveness_failed</button>
+      <button type="button" class="mock-btn" data-mock-state="rate_limited">rate_limited</button>
+      <button type="button" class="mock-btn" data-mock-state="reconnecting">reconnecting</button>
+    </nav>
+    {% endif %}
+  </main>
+  {% include "partials/model_loader_overlay.html" %}
+</body>
+</html>

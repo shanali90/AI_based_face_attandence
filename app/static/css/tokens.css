@@ -1,0 +1,130 @@
+/* Self-hosted fonts (strict CSP: default-src 'self') */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid Type Scale (1.250 major-third ratio: 12, 14, 16, 20, 25, 31, 39, 49, 61px) */
+  --text-xs: clamp(0.72rem, 0.70rem + 0.10vw, 0.75rem);
+  --text-sm: clamp(0.84rem, 0.82rem + 0.12vw, 0.875rem);
+  --text-md: clamp(0.95rem, 0.93rem + 0.15vw, 1rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.32vw, 1.25rem);
+  --text-xl: clamp(1.35rem, 1.24rem + 0.55vw, 1.5625rem);
+  --text-2xl: clamp(1.625rem, 1.45rem + 0.88vw, 1.9375rem);
+  --text-3xl: clamp(1.95rem, 1.70rem + 1.25vw, 2.4375rem);
+  --text-4xl: clamp(2.35rem, 1.98rem + 1.85vw, 3.0625rem);
+  --text-5xl: clamp(2.75rem, 2.25rem + 2.50vw, 3.8125rem);
+
+  --lh-heading: 1.15;
+  --lh-body: 1.5;
+  --tracking-display: -0.025em;
+  --tracking-heading: -0.015em;
+
+  /* Spacing (4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Radii & Motion */
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Light Palette */
+  --bg: #F6F4EF;
+  --surface: #FFFFFF;
+  --surface-2: #EFECE4;
+  --ink: #15181B;
+  --ink-2: #4A5057;
+  --ink-3: #7B8189; /* Reserved for non-text rules/dividers; fails 4.5:1 on light surfaces */
+  --ink-muted: #5A6068; /* WCAG AA compliant muted text (5.78:1 on --bg) */
+  --line: #DDD8CC;
+
+  --accent: #0F766E;
+  --accent-hover: #0D645D;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #D8EBE7;
+  --accent-deep: #0B5B54; /* WCAG AA text on --accent-soft (6.43:1) */
+
+  /* Status Palette (Light) */
+  --ok: #15803D;
+  --ok-ink: #146C35;
+  --ok-soft: #E3F3E9;
+
+  --late: #B45309;
+  --late-ink: #9A4306;
+  --late-soft: #FDF0DB;
+
+  --bad: #B4372A;
+  --bad-ink: #B4372A;
+  --bad-soft: #FCE8E6;
+  --bad-hover: #992D22;
+
+  --info: #1D4ED8;
+  --info-ink: #1D4ED8;
+  --info-soft: #E6EEFC;
+
+  /* Kiosk Dark Palette */
+  --k-bg: #0E1113;
+  --k-surface: #161A1D;
+  --k-surface-2: #1E2428;
+  --k-ink: #F2EFE8;
+  --k-ink-2: #A9AFB5;
+  --k-line: #2A3034;
+  --k-accent: #2DD4BF;
+  --k-accent-hover: #5EEAD4;
+  --k-accent-ink: #0E1113;
+  --k-accent-soft: #112826;
+  --k-accent-text: #99F6E4;
+
+  --k-ok: #4ADE80;
+  --k-ok-text: #86EFAC;
+  --k-ok-soft: #11281B;
+
+  --k-late: #FBBF24;
+  --k-late-text: #FCD34D;
+  --k-late-soft: #291E0B;
+
+  --k-bad: #F87171;
+  --k-bad-text: #FCA5A5;
+  --k-bad-soft: #2B1414;
+
+  --k-info: #60A5FA;
+  --k-info-text: #93C5FD;
+  --k-info-soft: #111E33;
+
+  --focus-color: var(--accent);
+}

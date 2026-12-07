@@ -1,0 +1,29 @@
+# Web Framework & Database
+Flask>=3.0,<4.0
+Flask-SQLAlchemy>=3.1,<4.0
+SQLAlchemy>=2.0,<3.0
+Flask-WTF>=1.2,<2.0
+python-dotenv>=1.0,<2.0
+gunicorn>=22.0,<28.0
+waitress>=3.0,<4.0
+
+# Security & Cryptography
+argon2-cffi>=23.1
+cryptography>=42.0
+
+# Timezone Database (required on Windows for zoneinfo Asia/Karachi)
+tzdata>=2024.1
+
+# Reports and exports
+openpyxl>=3.1
+reportlab>=4.0
+
+# Computer Vision & Face Recognition (InsightFace / ArcFace)
+numpy>=1.26
+opencv-python>=4.9
+onnxruntime>=1.17
+insightface>=0.7.3
+
+# Testing
+pytest>=8.0
+pypdf>=4.0

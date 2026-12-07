@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: presence
+    runtime: python
+    plan: standard
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --bind 0.0.0.0:$PORT run:app
+    disk:
+      name: presence-data
+      mountPath: /opt/render/project/src/instance
+      sizeGB: 1
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FERNET_KEY
+        sync: false
+      - key: FACE_MODEL
+        value: buffalo_s
+      - key: STATE_STORE
+        value: db

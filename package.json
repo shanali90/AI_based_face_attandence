@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:smoke": "playwright test admin-smoke.spec.js",
+    "test:e2e:screenshots": "playwright test phase5-screenshots.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

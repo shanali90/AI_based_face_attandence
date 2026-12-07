@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Presence attendance administration.">
+  <title>{{ title }} — Presence</title>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/fraunces-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/inter-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/jetbrains-mono-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/model_loader.css') }}">
+  <script src="{{ url_for('static', filename='js/time_format.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/model_loader.js') }}" defer></script>
+</head>
+<body
+  class="admin-body"
+  data-page="{{ page }}"
+  data-read-only="{{ '1' if read_only else '0' }}"
+  data-debug="{{ '1' if debug else '0' }}"
+  data-time-format="{{ time_format }}"
+  data-current-user="{{ current_admin.username }}"
+  data-current-role="{{ current_admin.role }}"
+>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="mobile-header">
+    <a class="brand" href="{{ url_for('admin.dashboard_page') }}">Presence</a>
+    <button class="btn btn-secondary nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="admin-sidebar">
+      <span class="sr-only">Toggle navigation</span>
+      <span aria-hidden="true">Menu</span>
+    </button>
+  </header>
+
+  <aside class="admin-sidebar" id="admin-sidebar" aria-label="Administration">
+    <a class="brand sidebar-brand" href="{{ url_for('admin.dashboard_page') }}">Presence</a>
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <a href="{{ url_for('admin.dashboard_page') }}" {% if page == 'today' %}aria-current="page"{% endif %}>Today</a>
+      <a href="{{ url_for('admin.attendance_page') }}" {% if page == 'attendance' %}aria-current="page"{% endif %}>Attendance</a>
+      <a href="{{ url_for('admin.people_page') }}" {% if page in ('people', 'registration') %}aria-current="page"{% endif %}>People</a>
+      <a href="{{ url_for('admin.kiosks_page') }}" {% if page == 'kiosks' %}aria-current="page"{% endif %}>Kiosks</a>
+      <a href="{{ url_for('admin.holidays_page') }}" {% if page == 'holidays' %}aria-current="page"{% endif %}>Holidays</a>
+      <a href="{{ url_for('admin.audit_page') }}" {% if page == 'audit' %}aria-current="page"{% endif %}>Audit log</a>
+      <a href="{{ url_for('admin.reports_page') }}" {% if page == 'reports' %}aria-current="page"{% endif %}>Reports</a>
+      <a href="{{ url_for('admin.settings_page') }}" {% if page == 'settings' %}aria-current="page"{% endif %}>Settings</a>
+    </nav>
+    <div class="sidebar-account">
+      <div class="account-meta">
+        <span class="account-name">{{ current_admin.username }}</span>
+        <span class="account-role">{{ current_admin.role }}</span>
+      </div>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-ghost logout-button" type="submit">Log out</button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="admin-main" id="main-content">
+    <header class="page-header">
+      <p class="breadcrumbs"><span>Presence</span><span aria-hidden="true">/</span><span id="page-section">{{ title }}</span></p>
+      <div class="page-heading-row">
+        <h1 id="page-title" class="page-title">{{ title }}</h1>
+        {% if read_only %}<span class="read-only-label">Read-only access</span>{% endif %}
+      </div>
+    </header>
+    <div id="page-content" class="page-content" aria-busy="true">
+      <div class="skeleton skeleton-line" aria-hidden="true"></div>
+      <div class="skeleton skeleton-block" aria-hidden="true"></div>
+      <div class="skeleton skeleton-block" aria-hidden="true"></div>
+    </div>
+  </main>
+  <div id="toast-stack" class="toast-stack toast-float" role="status" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+  {% include "partials/model_loader_overlay.html" %}
+  <noscript><p class="noscript-note">JavaScript is required to use the Presence admin console.</p></noscript>
+</body>
+</html>
